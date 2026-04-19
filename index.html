@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MoviePulse - Binlerce film arasından arama yapın, detayları keşfedin. En güncel ve popüler filmleri keşfetmek için profesyonel film arama platformu.">
+    <title>MoviePulse | Profesyonel Film Arama Platformu</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand" href="#" id="brandLogo">
+                <i class="bi bi-film"></i>
+                <span>Movie<strong>Pulse</strong></span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Menüyü aç/kapat">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" id="navHome" data-section="home">
+                            <i class="bi bi-house-door"></i> Ana Sayfa
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="navPopular" data-section="popular">
+                            <i class="bi bi-fire"></i> Popüler
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="navTopRated" data-section="top_rated">
+                            <i class="bi bi-star"></i> En İyi Puanlı
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="navUpcoming" data-section="upcoming">
+                            <i class="bi bi-calendar-event"></i> Yakında
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Theme Toggle -->
+                    <button class="btn-theme-toggle" id="themeToggleBtn" title="Tema Değiştir">
+                        <i class="bi bi-moon-stars-fill theme-icon-dark"></i>
+                        <i class="bi bi-sun-fill theme-icon-light"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO / SEARCH SECTION ===== -->
+    <header class="hero-section" id="heroSection">
+        <div class="hero-bg-animation">
+            <div class="hero-particle"></div>
+            <div class="hero-particle"></div>
+            <div class="hero-particle"></div>
+            <div class="hero-particle"></div>
+            <div class="hero-particle"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content text-center">
+                <h1 class="hero-title">
+                    Film Dünyasını <span class="gradient-text">Keşfet</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Binlerce film arasından arama yapın, puanları görün, fragmanları izleyin.
+                </p>
+                <div class="search-wrapper" id="searchWrapper">
+                    <div class="search-box">
+                        <i class="bi bi-search search-icon"></i>
+                        <input type="text" class="search-input" id="searchInput"
+                            placeholder="Film adı yazın..." autocomplete="off">
+                        <button class="search-btn" id="searchBtn">
+                            <span>Ara</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </div>
+                    <!-- Autocomplete Suggestions -->
+                    <div class="search-suggestions" id="searchSuggestions"></div>
+                </div>
+                <div class="hero-tags" id="heroTags">
+                    <span class="hero-tag" data-query="Aksiyon">🎬 Aksiyon</span>
+                    <span class="hero-tag" data-query="Korku">👻 Korku</span>
+                    <span class="hero-tag" data-query="Komedi">😂 Komedi</span>
+                    <span class="hero-tag" data-query="Bilim Kurgu">🚀 Bilim Kurgu</span>
+                    <span class="hero-tag" data-query="Dram">🎭 Dram</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== TRENDING SLIDER ===== -->
+    <section class="trending-section" id="trendingSection">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                    Trend Filmler
+                </h2>
+                <div class="slider-controls">
+                    <button class="slider-btn" id="trendPrev"><i class="bi bi-chevron-left"></i></button>
+                    <button class="slider-btn" id="trendNext"><i class="bi bi-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="trending-slider" id="trendingSlider">
+                <div class="trending-track" id="trendingTrack">
+                    <!-- Trend filmler JS ile doldurulacak -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT AREA ===== -->
+    <main class="main-content" id="mainContent">
+        <div class="container">
+            <!-- Section Title (changes based on nav) -->
+            <div class="section-header" id="mainSectionHeader">
+                <h2 class="section-title" id="mainSectionTitle">
+                    <i class="bi bi-fire"></i>
+                    Popüler Filmler
+                </h2>
+                <!-- Genre Filter -->
+                <div class="genre-filter" id="genreFilter">
+                    <select class="form-select genre-select" id="genreSelect">
+                        <option value="">Tüm Türler</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Movies Grid -->
+            <div class="row g-4" id="moviesGrid">
+                <!-- Film kartları JS ile doldurulacak -->
+            </div>
+
+            <!-- Loading Spinner -->
+            <div class="loading-container" id="loadingSpinner" style="display:none;">
+                <div class="spinner-wrapper">
+                    <div class="spinner"></div>
+                    <p>Filmler yükleniyor...</p>
+                </div>
+            </div>
+
+            <!-- No Results -->
+            <div class="no-results" id="noResults" style="display:none;">
+                <i class="bi bi-emoji-frown"></i>
+                <h3>Sonuç bulunamadı</h3>
+                <p>Farklı bir arama terimi deneyin.</p>
+            </div>
+
+            <!-- Pagination -->
+            <nav class="pagination-wrapper" id="paginationWrapper" style="display:none;">
+                <ul class="pagination justify-content-center" id="paginationList">
+                </ul>
+            </nav>
+        </div>
+    </main>
+
+    <!-- ===== MOVIE DETAIL MODAL ===== -->
+    <div class="modal fade" id="movieModal" tabindex="-1" aria-labelledby="movieModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content" id="movieModalContent">
+                <div class="modal-header" id="movieModalHeader">
+                    <h5 class="modal-title" id="movieModalLabel">Film Detayı</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body" id="movieModalBody">
+                    <!-- Film detayları JS ile doldurulacak -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== BACK TO TOP ===== -->
+    <button class="back-to-top" id="backToTopBtn" title="Yukarı Git">
+        <i class="bi bi-chevron-up"></i>
+    </button>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer" id="siteFooter">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="footer-brand">
+                        <i class="bi bi-film"></i>
+                        <span>Movie<strong>Pulse</strong></span>
+                    </div>
+                    <p class="footer-desc">
+                        Sinema evrenini keşfedin. Binlerce film hakkında bilgi edinin, puanları karşılaştırın ve yeni filmler keşfedin.
+                    </p>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="footer-title">Hızlı Erişim</h5>
+                    <ul class="footer-links">
+                        <li><a href="#" data-section="home"><i class="bi bi-house-door"></i> Ana Sayfa</a></li>
+                        <li><a href="#" data-section="popular"><i class="bi bi-fire"></i> Popüler</a></li>
+                        <li><a href="#" data-section="top_rated"><i class="bi bi-star"></i> En İyi Puanlı</a></li>
+                        <li><a href="#" data-section="upcoming"><i class="bi bi-calendar-event"></i> Yakında</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-12 mb-4">
+                    <h5 class="footer-title">API Bilgisi</h5>
+                    <p class="footer-desc">
+                        Bu site <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB API</a> kullanmaktadır.
+                        Film verileri TMDB tarafından sağlanmaktadır.
+                    </p>
+                    <div class="footer-tmdb">
+                        <img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg"
+                            alt="TMDB Logo" class="tmdb-logo">
+                    </div>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <p>&copy; 2026 MoviePulse. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>
