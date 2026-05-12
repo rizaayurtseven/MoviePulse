@@ -177,11 +177,23 @@
         if (section === 'search') {
             endpoint = '/search/movie';
             params.query = currentQuery;
+        } else if (genre) {
+            // Liste uçları (popular vb.) with_genres desteklemez; tür için discover kullanılır
+            endpoint = '/discover/movie';
+            params.with_genres = String(genre);
+            if (section === 'popular') {
+                params.sort_by = 'popularity.desc';
+            } else if (section === 'top_rated') {
+                params.sort_by = 'vote_average.desc';
+                params['vote_count.gte'] = 200;
+            } else if (section === 'upcoming') {
+                params.sort_by = 'primary_release_date.asc';
+                params['primary_release_date.gte'] = new Date().toISOString().split('T')[0];
+            } else {
+                params.sort_by = 'popularity.desc';
+            }
         } else {
             endpoint = `/movie/${section}`;
-            if (genre) {
-                params.with_genres = genre;
-            }
         }
 
         apiGet(endpoint, params)
@@ -487,7 +499,12 @@
     }
 
     // ===== SECTION TITLE UPDATE =====
-    function updateSectionTitle(section) {
+    function updateSectionTitle(section, genreId) {
+        const gid = genreId != null && genreId !== '' ? parseInt(genreId, 10) : NaN;
+        if (!Number.isNaN(gid) && genreMap[gid]) {
+            $mainSectionTitle.html(`<i class="bi bi-tag-fill"></i> ${genreMap[gid]} — Tür filtresi`);
+            return;
+        }
         const titles = {
             popular: '<i class="bi bi-fire"></i> Popüler Filmler',
             top_rated: '<i class="bi bi-star"></i> En İyi Puanlı Filmler',
@@ -575,9 +592,22 @@
 
         // Hero tags
         $(document).on('click', '.hero-tag', function () {
-            const query = $(this).data('query');
-            $searchInput.val(query);
-            performSearch(query);
+            const genreId = $(this).data('genre');
+            
+            // 1. Arama çubuğunu temizle
+            $searchInput.val('');
+            currentQuery = '';
+
+            // 2. Sayfanın altındaki Select (Dropdown) kutusunu da senkronize et
+            $genreSelect.val(genreId);
+
+            // 3. Bölümü 'popular' yap, başlığı güncelle ve seçili türe göre listele (discover API)
+            currentSection = 'popular';
+            updateSectionTitle('popular', genreId);
+            loadMovies('popular', 1, genreId);
+            
+            // 4. Kullanıcıyı sonuçları görmesi için aşağı kaydır
+            scrollToContent();
         });
 
         // Nav links
@@ -626,8 +656,8 @@
             const genre = $(this).val();
             if (currentSection === 'search') {
                 currentSection = 'popular';
-                updateSectionTitle('popular');
             }
+            updateSectionTitle(currentSection, genre);
             loadMovies(currentSection, 1, genre);
         });
 
